@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://dolym7t4oy2p6"]
+
+[ext_resource type="PackedScene" uid="uid://bdrscp02u68h8" path="res://Characters/player.tscn" id="1_ygkbk"]
+
+[node name="Test-chambers" type="Node2D"]
+
+[node name="CharacterBody2D" parent="." instance=ExtResource("1_ygkbk")]
+position = Vector2(579, 327)
