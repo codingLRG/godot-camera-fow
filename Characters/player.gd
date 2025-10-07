@@ -3,19 +3,22 @@ extends CharacterBody2D
 
 const SPEED = 300.0
 const JUMP_VELOCITY = -400.0
-
-func _ready() -> void:
-	# $AnimatedSprite2D.play("idle")
-	pass
+var idling: bool = false
+var facing_left: bool = false
 
 func _physics_process(delta: float) -> void:
-
-	# Get the input direction and handle the movement/deceleration.
-	# As good practice, you should replace UI actions with custom gameplay actions.
-	var direction := Input.get_axis("ui_left", "ui_right")
-	if direction:
-		velocity.x = direction * SPEED
+	if velocity.x < 0 and not facing_left:
+		facing_left = true
+		$AnimatedSprite2D.flip_h = facing_left
+	if velocity.x > 0 and facing_left:
+		facing_left = false
+		$AnimatedSprite2D.flip_h = facing_left
+		
+	if velocity.length() < 50:
+		if not idling:
+			$AnimatedSprite2D.play("idle")
+			idling = true
 	else:
-		velocity.x = move_toward(velocity.x, 0, SPEED)
-
-	move_and_slide()
+		if idling:
+			$AnimatedSprite2D.play("walk")
+			idling = false

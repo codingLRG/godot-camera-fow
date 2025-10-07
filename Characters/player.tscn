@@ -5,8 +5,8 @@
 [ext_resource type="Script" uid="uid://c2rjwxclfxvbi" path="res://Characters/state_machine.gd" id="3_vb825"]
 [ext_resource type="Script" uid="uid://owpa0eyw6ali" path="res://Characters/walking.gd" id="4_65n15"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ywxx0"]
-size = Vector2(50, 50)
+[sub_resource type="CircleShape2D" id="CircleShape2D_65n15"]
+radius = 22.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_eovys"]
 atlas = ExtResource("2_eovys")
@@ -142,12 +142,11 @@ animations = [{
 script = ExtResource("1_5mj4t")
 
 [node name="Camera2D" type="Camera2D" parent="."]
-position_smoothing_enabled = true
 position_smoothing_speed = 10.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(8, 63)
-shape = SubResource("RectangleShape2D_ywxx0")
+position = Vector2(12, 62)
+shape = SubResource("CircleShape2D_65n15")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 texture_filter = 1
@@ -164,3 +163,9 @@ init_state = NodePath("Walk")
 [node name="Walk" type="Node" parent="StateMachine"]
 script = ExtResource("4_65n15")
 metadata/_custom_type_script = "uid://cit511cyc2mrs"
+
+[node name="Label" type="Label" parent="."]
+offset_left = 362.0
+offset_top = -236.0
+offset_right = 402.0
+offset_bottom = -213.0

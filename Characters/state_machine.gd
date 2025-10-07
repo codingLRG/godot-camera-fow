@@ -19,7 +19,6 @@ func _transition_state(target: String, data: Dictionary) -> void:
 	state.exit_state()
 	state = get_node(target)
 	state.enter_state(prev_state,data)
-	$"../AnimatedSprite2D".play(target.to_lower())
  
 func _process(_delta: float) -> void:
 	state.process_update(_delta)
